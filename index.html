@@ -80,6 +80,14 @@ button.subj { cursor: pointer; font: inherit; font-weight: 800; }
 .subj.pick { background: var(--card); color: var(--red-ink); }
 .snote { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 .item.build { border-left-color: var(--yellow); }
+.signup { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: var(--radius); padding: 14px 16px; }
+.signup h2 { font-family: var(--display); font-size: 22px; }
+.signup p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; }
+.signup button { border: 0; background: var(--blue); color: #08324F; border-radius: 999px; padding: 10px 18px; font-weight: 800; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.signup .msg { margin-top: 8px; font-weight: 700; color: var(--blue-ink); }
 .grades { display: grid; gap: 10px; }
 .gcard { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-decoration: none; color: inherit; }
 .gnum { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 28px; font-weight: 700; color: #fff; }
@@ -197,6 +205,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
   // Paste the Google Apps Script web app URL here. Empty turns tracking off.
   var TRACK_URL = "https://script.google.com/macros/s/AKfycbwV3BxxSDsu3a3RyRFfEaOf3JMpcEMME80s-FO4WXoLG7xfbvHW6Bb2AoAbOd-s-g0i/exec";
   var EMAIL = "hello@teach-early.com";
+  var DATA_VERSION = "2026-11-30b";
   var SITE_URL = "https://teach-early.com";
   var SHARE_TEXT = "Free, screen-free math activities for Grades 1 to 5. Play-based ideas you can do at home.";
   var GRADE_COLORS = ["#EA5B6F", "#3E9BDF", "#E9A92B", "#EA5B6F", "#3E9BDF"];
@@ -374,7 +383,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
         return '<button class="subj' + (sub === HOME_SUB ? "" : " pick") + '" data-act="subject" data-s="' + sub + '" aria-pressed="' + (sub === HOME_SUB) + '">' + SUBJ[sub].label + "</button>";
       }).join("") + '<span class="subj off">Reading <small>soon</small></span></div>' +
       (HOME_SUB === "science" ? '<p class="snote">' + esc(DATA.science.grades[0].note) + "</p>" : "") +
-      '<div class="label">Pick a grade</div><div class="grades">' + cards + "</div>" + footer();
+      '<div class="label">Pick a grade</div><div class="grades">' + cards + "</div>" + signupBox("home") + footer();
   }
 
   function viewGrade(g) {
@@ -429,10 +438,12 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       '<p><a class="btn" href="#">Pick a grade</a></p>' +
       "<h2>Share with a friend</h2><p>Know a parent who would like this? Send it their way.</p>" +
       '<button class="sharebtn" data-act="share">Share Teach Early</button>' + shareLinks() +
+      signupBox("about") +
       "<h2>Send feedback</h2><p>Found a mistake or have an idea? I read every message.</p>" +
       '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
       "<h2>Privacy</h2>" +
-      '<p class="small">Teach Early never asks for your name or email. To learn which activities help most, the app sends an anonymous note as you use it. The note holds a random code for this phone, the date, the item and your stars. Nothing else.</p>' +
+      '<p class="small">Teach Early never asks for your name. To learn which activities help most, the app sends an anonymous note as you use it. The note holds a random code for this phone, the date, the item and your stars. Nothing else.</p>' +
+      '<p class="small">If you sign up for updates, your email is kept apart from those notes and used only for Teach Early updates and surveys. It is never sold or shared. To stop, use the unsubscribe link in any email or write to ' + EMAIL + '.</p>' +
       "</section>" + footer();
   }
 
@@ -523,6 +534,32 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
   sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) closeSheet(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetBg.classList.contains("open")) closeSheet(); });
 
+  // ---------- Email updates (opt-in, kept apart from the anonymous notes) ----------
+  function signupBox(where) {
+    if (lsGet("teachearly.signedup")) {
+      return '<section class="signup"><h2>You\u2019re on the list</h2><p>Thanks for signing up for Teach Early updates.</p></section>';
+    }
+    return '<section class="signup"><h2>Get updates</h2>' +
+      "<p>Get an email when new subjects arrive, plus a short survey now and then. Unsubscribe anytime.</p>" +
+      '<form data-where="' + where + '" novalidate><label for="su-' + where + '" class="sr">Your email</label>' +
+      '<input id="su-' + where + '" type="email" autocomplete="email" placeholder="you@example.com" required>' +
+      '<button type="submit">Sign me up</button></form><div class="msg" aria-live="polite"></div></section>';
+  }
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.closest || !f.closest(".signup")) return;
+    e.preventDefault();
+    var input = f.querySelector("input"), msg = f.parentNode.querySelector(".msg");
+    var em = (input.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "Please check the email address and try again."; input.focus(); return; }
+    if (!TRACK_URL) { msg.textContent = "Sign-up isn\u2019t available right now. Please email " + EMAIL + "."; return; }
+    try {
+      fetch(TRACK_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: JSON.stringify({ event: "signup", email: em, where: f.getAttribute("data-where") }) }).catch(function () {});
+    } catch (err) {}
+    lsSet("teachearly.signedup", "1");
+    f.parentNode.innerHTML = '<h2>You\u2019re on the list</h2><p>Thanks for signing up. Updates will come from ' + EMAIL + ".</p>";
+  });
+
   // ---------- Share ----------
   function doShare() {
     if (navigator.share) {
@@ -610,7 +647,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
   window.addEventListener("hashchange", route);
 
   Promise.all(["te_data.json", "te_science.json"].map(function (f) {
-    return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return fetch(f + "?v=" + DATA_VERSION).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   })).then(function (res) { var d = res[0]; d.science = res[1]; DATA = d; indexItems(); route(); trackVisit(); }).catch(function () {
     app.innerHTML = '<div class="err">The activities did not load. Check your connection and reload the page.</div>';
   });
