@@ -114,6 +114,11 @@ button.subj { cursor: pointer; font: inherit; font-weight: 800; }
 .crow h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
 .crow .sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .crow.next { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.crow { grid-template-columns: 1fr auto; }
+.crow-link { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; text-decoration: none; color: inherit; min-width: 0; }
+.cbox { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--blue); background: transparent; color: transparent; font-size: 20px; font-weight: 800; cursor: pointer; }
+.cbox[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.ready { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 10px 16px; font-weight: 700; }
 .pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--soft-red); color: var(--red-ink); margin-left: 6px; vertical-align: 1px; }
 
 /* Concept page */
@@ -249,6 +254,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     ["math", "science"].forEach(function (sub) {
       gradesOf(sub).forEach(function (gr) {
         gr.concepts.forEach(function (c) {
+          ITEM_INFO[cid(sub, gr.grade, c.n)] = { subject: sub, grade: gr.grade, concept: c.n, kind: "concept", name: c.short };
           [["acts", "activity"], ["focused", "focused"], ["books", "book"], ["tools", "tool"], ["kits", "kit"], ["builds", "build"]].forEach(function (k) {
             (c[k[0]] || []).forEach(function (x) {
               ITEM_INFO[x.id] = { subject: sub, grade: gr.grade, concept: c.n, kind: k[1], name: x.name || x.title };
@@ -294,10 +300,18 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
   function actsOf(c) { return c.acts.concat(c.focused); }
   function conceptDone(c) { var a = actsOf(c); return doneCount(a) >= a.length; }
   function gradeActs(g) { return grade(g).concepts.reduce(function (s, c) { return s.concat(actsOf(c)); }, []); }
+  function cid(sub, g, n) { return (sub === "science" ? "sg" : "g") + g + "c" + n + "-complete"; }
+  function isComplete(g, n) { return !!Store.get(cid(CURSUB, g, n)).done; }
+  function completeCount(g) { return grade(g).concepts.filter(function (c) { return isComplete(g, c.n); }).length; }
   function currentConcept(g) {
     var cs = grade(g).concepts;
-    for (var i = 0; i < cs.length; i++) { if (doneCount(actsOf(cs[i])) < 3) return cs[i]; }
-    return cs[cs.length - 1];
+    for (var i = 0; i < cs.length; i++) { if (!isComplete(g, cs[i].n)) return cs[i]; }
+    return null;
+  }
+  function completeBtn(g, n, big) {
+    var id = cid(CURSUB, g, n), d = isComplete(g, n);
+    return '<button class="check' + (big ? " big" : "") + '" data-act="complete" data-id="' + id + '" aria-pressed="' + d + '">' +
+      '<span class="dot" aria-hidden="true">\u2713</span>' + (d ? "Concept complete" : "Mark concept complete") + "</button>";
   }
   function minutes(t) { var m = String(t).match(/\d+/); return m ? parseInt(m[0], 10) : 99; }
   function toolLink(c, toolStr) {
@@ -370,10 +384,10 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     setBar(null);
     CURSUB = HOME_SUB;
     var cards = gradesOf(HOME_SUB).map(function (gr) {
-      var all = gradeActs(gr.grade), d = doneCount(all), pct = Math.round(100 * d / all.length);
+      var d = completeCount(gr.grade), tot = gr.concepts.length, pct = Math.round(100 * d / tot);
       return '<a class="gcard" href="#' + hp() + gr.grade + '">' +
         '<span class="gnum" style="background:' + GRADE_COLORS[gr.grade - 1] + '">' + gr.grade + "</span>" +
-        "<span><h2>" + ordinal(gr.grade) + ' Grade</h2><span class="sub">' + gr.concepts.length + " concepts, " + d + " of " + all.length + " activities done</span>" +
+        "<span><h2>" + ordinal(gr.grade) + ' Grade</h2><span class="sub">' + d + " of " + tot + " concepts complete</span>" +
         '<div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div></span>' +
         '<span class="chev" aria-hidden="true">›</span></a>';
     }).join("");
@@ -392,12 +406,13 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     var gr = grade(g); setBar("", ordinal(g) + " Grade " + SUBJ[CURSUB].label);
     var cur = currentConcept(g);
     var rows = gr.concepts.map(function (c) {
-      var a = actsOf(c), d = doneCount(a), isDone = d >= a.length;
-      return '<a class="crow' + (isDone ? " done" : "") + (c === cur && !isDone ? " next" : "") + '" href="#' + hp() + g + "-c" + c.n + '">' +
-        '<span class="n">' + (isDone ? "✓" : c.n) + "</span>" +
-        "<span><h3>" + esc(c.short) + (c === cur && !isDone ? '<span class="pill">You are here</span>' : "") + "</h3>" +
-        '<span class="sub">' + d + " of " + a.length + " activities done</span></span>" +
-        '<span class="chev" aria-hidden="true">›</span></a>';
+      var isDone = isComplete(g, c.n), id = cid(CURSUB, g, c.n);
+      return '<div class="crow' + (isDone ? " done" : "") + (c === cur ? " next" : "") + '">' +
+        '<a class="crow-link" href="#' + hp() + g + "-c" + c.n + '">' +
+        '<span class="n">' + c.n + "</span>" +
+        "<span><h3>" + esc(c.short) + (c === cur ? '<span class="pill">You are here</span>' : "") + "</h3>" +
+        (isDone ? '<span class="sub">Complete</span>' : "") + "</span></a>" +
+        '<button class="cbox" data-act="complete" data-id="' + id + '" aria-pressed="' + isDone + '" aria-label="Mark ' + esc(c.short) + ' complete">\u2713</button></div>';
     }).join("");
     app.innerHTML =
       '<section class="ghead"><div class="eyebrow">' + SUBJ[CURSUB].label + "</div><h1>" + ordinal(g) + " Grade</h1>" +
@@ -436,7 +451,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       "<li>When you have 10 to 15 minutes, try a focused activity.</li>" +
       "<li>Read one of the books together. Tools are optional.</li>" +
       "<li>Before moving on, check \u201cIs it clicking?\u201d in Math or try the \u201cBuild it\u201d project in Science.</li></ol>" +
-      "<p>Your checkmarks and stars stay on your phone.</p>" +
+      "<p>Your checkmarks and stars are saved in this browser on this phone. There are no accounts, so your progress won\u2019t move to a new phone or a different browser.</p>" +
       '<p><a class="btn" href="#">Pick a grade</a></p>' +
       "<h2>Share with a friend</h2><p>Know a parent who would like this? Send it their way.</p>" +
       '<button class="sharebtn" data-act="share">Share Teach Early</button>' + shareLinks() +
@@ -459,6 +474,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     var nextC = n < grade(g).concepts.length ? concept(g, n + 1) : null;
     var nextG = !nextC && g < gradesOf(CURSUB).length ? g + 1 : null;
     return '<div class="nextbox"><h3>What\u2019s next</h3><p>' + esc(c.next) + "</p>" +
+      '<div style="margin-top:10px">' + completeBtn(g, n, false) + "</div>" +
       (nextC ? '<a class="btn" href="#' + hp() + g + "-c" + (n + 1) + '">Go to Concept ' + (n + 1) + "</a>" : "") +
       (nextG ? '<a class="btn" href="#' + hp() + nextG + '">Go to ' + ordinal(nextG) + " Grade</a>" : "") + "</div>";
   }
@@ -515,14 +531,15 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       '<section class="chead"><div class="eyebrow">Concept ' + n + " of " + grade(g).concepts.length + "</div><h1>" + esc(c.short) + "</h1>" +
       c.opening.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
       '<div class="qw"><b>Quick win today</b>' + esc(c.quickwin) + "</div>" +
-      '<details class="before"><summary>Before you start</summary><p>' + esc(c.before) + "</p></details></section>" +
+      '<details class="before"><summary>Before you start</summary><p>' + esc(c.before) + "</p></details>" +
+      '<div class="ready"><span>Ready to move on?</span>' + completeBtn(g, n, false) + "</div></section>" +
       '<nav class="tabs" aria-label="Concept sections">' + tabs + "</nav>" + body + footer();
   }
 
   // ---------- "Got 5 minutes?" ----------
   var sheetBg = document.getElementById("sheetBg"), sheet = document.getElementById("sheet");
   function openFive(g) {
-    var c = currentConcept(g);
+    var c = currentConcept(g) || grade(g).concepts[grade(g).concepts.length - 1];
     var pool = c.acts.filter(function (a) { return minutes(a.time) <= 5 && !Store.get(a.id).done; });
     if (!pool.length) pool = c.acts.filter(function (a) { return !Store.get(a.id).done; });
     if (!pool.length) pool = c.acts;
@@ -595,6 +612,10 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       trackItem("rate", id, { rating: nv });
       var group = b.parentNode.querySelectorAll(".star");
       for (var i = 0; i < group.length; i++) { group[i].classList.toggle("on", i < nv); group[i].setAttribute("aria-pressed", String(i < nv)); }
+    } else if (act === "complete") {
+      var nowC = !Store.get(id).done; Store.set(id, { done: nowC });
+      trackItem("done", id, { done: nowC });
+      route();
     } else if (act === "subject") {
       HOME_SUB = b.getAttribute("data-s"); lsSet("teachearly.homesub", HOME_SUB); viewHome();
     } else if (act === "five") { openFive(parseInt(b.getAttribute("data-g"), 10)); }
