@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach Early</title>
+<meta name="description" content="Free, screen-free math and science activities for Grades 1 to 5. Play-based ideas parents can do at home with their child.">
+<meta name="theme-color" content="#EA5B6F">
+<link rel="canonical" href="https://teach-early.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teach Early">
+<meta property="og:title" content="Teach Early">
+<meta property="og:description" content="Free, screen-free math and science activities for Grades 1 to 5. Play-based ideas you can do at home.">
+<meta property="og:url" content="https://teach-early.com/">
+<meta property="og:image" content="https://teach-early.com/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teach Early">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow phone column. Grade, then concept, then tabs of things to do. Brand red leads, blue marks progress, yellow marks stars and quick wins. */
+:root {
+  --red: #EA5B6F;
+  --red-ink: #C23A50;
+  --blue: #77BEF0;
+  --blue-ink: #2B78B3;
+  --yellow: #FFCB61;
+  --paper: #F5F8FB;
+  --card: #FFFFFF;
+  --ink: #1E2833;
+  --muted: #5A6675;
+  --line: #E1E8F0;
+  --soft-red: #FDECEF;
+  --soft-blue: #E9F4FD;
+  --soft-yellow: #FFF5DE;
+  --display: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --body: "Nunito Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --red-ink: #FF8C9C; --blue-ink: #8DCBF6;
+    --paper: #0F161E; --card: #18222D; --ink: #E7EDF4; --muted: #9AA8B7; --line: #26333F;
+    --soft-red: #3A1E25; --soft-blue: #16293A; --soft-yellow: #3A3020;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --red-ink: #FF8C9C; --blue-ink: #8DCBF6;
+  --paper: #0F161E; --card: #18222D; --ink: #E7EDF4; --muted: #9AA8B7; --line: #26333F;
+  --soft-red: #3A1E25; --soft-blue: #16293A; --soft-yellow: #3A3020;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+a { color: var(--blue-ink); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+/* Top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar-in { max-width: 560px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.bar img { height: 34px; width: auto; display: block; }
+.back { text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px 6px 8px; cursor: pointer; font-weight: 700; font-size: 14px; }
+.crumb { font-size: 14px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Home */
+.hero { text-align: center; padding: 20px 0 8px; }
+.hero img { width: min(260px, 70%); height: auto; }
+.hero p { color: var(--muted); margin: 8px auto 0; max-width: 34ch; font-size: 17px; }
+.label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: var(--muted); margin: 26px 0 10px; }
+.subjects { display: flex; gap: 8px; flex-wrap: wrap; }
+.subj { border: 2px solid var(--red); background: var(--red); color: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 800; }
+.subj.off { background: transparent; color: var(--muted); border-color: var(--line); font-weight: 700; }
+.subj small { font-weight: 600; opacity: .8; }
+button.subj { cursor: pointer; font: inherit; font-weight: 800; }
+.subj.pick { background: var(--card); color: var(--red-ink); }
+.snote { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.item.build { border-left-color: var(--yellow); }
+.signup { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: var(--radius); padding: 14px 16px; }
+.signup h2 { font-family: var(--display); font-size: 22px; }
+.signup p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; }
+.signup button { border: 0; background: var(--blue); color: #08324F; border-radius: 999px; padding: 10px 18px; font-weight: 800; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.signup .opt { font-family: var(--body); font-size: 13px; font-weight: 700; color: var(--muted); vertical-align: 3px; }
+.about h3.ph { font-size: 16px; font-weight: 800; margin-top: 14px; }
+.signup .msg { margin-top: 8px; font-weight: 700; color: var(--blue-ink); }
+.grades { display: grid; gap: 10px; }
+.gcard { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-decoration: none; color: inherit; }
+.gnum { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 28px; font-weight: 700; color: #fff; }
+.gcard h2 { font-family: var(--display); font-size: 22px; }
+.gcard .sub { color: var(--muted); font-size: 14px; }
+.chev { color: var(--muted); font-size: 22px; }
+
+/* Progress */
+.meter { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.meter i { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+
+/* Grade page */
+.ghead { padding: 18px 0 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: var(--red-ink); }
+.ghead h1, .chead h1 { font-family: var(--display); font-size: 32px; line-height: 1.1; margin-top: 4px; }
+.ghead p { color: var(--muted); margin: 6px 0 0; }
+.quick { margin: 16px 0 6px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--radius); background: var(--yellow); color: #3B2A00; padding: 14px; font-weight: 800; font-size: 17px; cursor: pointer; }
+.clist { display: grid; gap: 8px; margin-top: 14px; }
+.crow { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; text-decoration: none; color: inherit; }
+.crow .n { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--soft-red); color: var(--red-ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.crow.done .n { background: var(--blue); color: #fff; }
+.crow h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.crow .sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crow.next { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.crow { grid-template-columns: 1fr auto; }
+.crow-link { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; text-decoration: none; color: inherit; min-width: 0; }
+.cbox { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--blue); background: transparent; color: transparent; font-size: 20px; font-weight: 800; cursor: pointer; }
+.cbox[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.ready { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 10px 16px; font-weight: 700; }
+.pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--soft-red); color: var(--red-ink); margin-left: 6px; vertical-align: 1px; }
+
+/* Concept page */
+.chead { padding: 18px 0 0; }
+.chead p { margin: 10px 0 0; }
+.qw { margin-top: 16px; background: var(--soft-yellow); border-radius: var(--radius); padding: 14px 16px; border-left: 5px solid var(--yellow); }
+.qw b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+details.before { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+details.before summary { font-weight: 700; cursor: pointer; }
+details.before p { margin: 8px 0 2px; color: var(--muted); }
+
+.tabs { position: sticky; top: 56px; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--paper); padding: 14px 0 10px; margin-top: 6px; box-shadow: 0 8px 8px -8px rgba(0,0,0,.12); }
+.tab { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 4px; cursor: pointer; font-weight: 700; font-size: 14px; line-height: 1.2; text-align: center; text-decoration: none; color: var(--ink); }
+.tab small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tab[aria-current="page"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tab[aria-current="page"] small { color: var(--paper); opacity: .75; }
+
+.sect { margin: 14px 0 8px; }
+.sect h2 { font-family: var(--display); font-size: 22px; }
+.sect p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.items { display: grid; gap: 10px; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; border-left: 5px solid var(--red); }
+.item.focused { border-left-color: var(--blue); }
+.item.book { border-left-color: var(--yellow); }
+.item.tool { border-left-color: var(--blue); }
+.item.is-done { background: color-mix(in srgb, var(--soft-blue) 60%, var(--card)); }
+.ihead { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.item h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.time { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
+.item p { margin: 6px 0 0; }
+.uses { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; font-size: 14px; font-weight: 700; }
+.ifoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.check { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--blue); background: transparent; color: var(--blue-ink); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 800; cursor: pointer; }
+.check .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--blue); display: grid; place-items: center; font-size: 13px; line-height: 1; color: transparent; }
+.check[aria-pressed="true"] { background: var(--blue); color: #08324F; }
+.check[aria-pressed="true"] .dot { background: #fff; border-color: #fff; color: var(--blue-ink); }
+.stars { display: inline-flex; gap: 2px; }
+.star { border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; padding: 4px 2px; color: var(--line); }
+.star.on { color: var(--yellow); }
+.star:hover { transform: scale(1.1); }
+.rate-hint { font-size: 12px; color: var(--muted); width: 100%; margin-top: -4px; }
+
+.note { background: var(--soft-blue); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; }
+.click-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.click-card h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--red-ink); }
+.click-card p { margin: 6px 0 0; }
+.nextbox { margin-top: 18px; background: var(--soft-red); border-radius: var(--radius); padding: 14px 16px; }
+.nextbox h3 { font-family: var(--display); font-size: 20px; }
+.btn { display: inline-flex; margin-top: 10px; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 800; text-decoration: none; cursor: pointer; }
+
+/* Sheet for "Got 5 minutes?" */
+.sheet-bg { position: fixed; inset: 0; background: rgba(10, 18, 28, .5); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+.sheet-bg.open { display: flex; }
+.sheet { background: var(--paper); width: 100%; max-width: 560px; border-radius: 20px 20px 0 0; padding: 18px 16px 24px; max-height: 88%; overflow: auto; }
+.sheet .row { display: flex; gap: 8px; margin-top: 12px; }
+.ghost { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+
+footer.site { text-align: center; color: var(--muted); font-size: 14px; margin-top: 34px; }
+footer.site .coffee { display: inline-block; margin-top: 8px; background: var(--yellow); color: #3B2A00; padding: 8px 16px; border-radius: 999px; font-weight: 800; text-decoration: none; }
+.err { background: var(--soft-red); padding: 16px; border-radius: var(--radius); margin-top: 20px; }
+.barlink { margin-left: auto; font-weight: 800; font-size: 14px; color: var(--red-ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+.newhere { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; background: var(--soft-blue); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--ink); font-weight: 700; }
+.newhere span { color: var(--blue-ink); font-weight: 800; white-space: nowrap; }
+.about { padding-top: 18px; }
+.about h1 { font-family: var(--display); font-size: 32px; line-height: 1.1; }
+.about h2 { font-family: var(--display); font-size: 24px; margin-top: 28px; }
+.about p { margin: 10px 0 0; }
+.about ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.about .small { color: var(--muted); font-size: 15px; }
+.sharebtn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--red); color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 800; cursor: pointer; margin-top: 12px; }
+.sharelinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sharelinks a, .sharelinks button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; }
+footer.site .flinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-weight: 700; }
+footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; font-size: 14px; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .star:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in" id="bar"></div></div>
+<main class="wrap" id="app" aria-live="polite"><p style="padding:40px 0;color:var(--muted)">Loading Teach Early...</p></main>
+<div class="sheet-bg" id="sheetBg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Set this to your Buy Me a Coffee page when you have one. Empty hides the button.
+  var COFFEE_URL = "";
+  // Paste the Google Apps Script web app URL here. Empty turns tracking off.
+  var TRACK_URL = "https://script.google.com/macros/s/AKfycbwV3BxxSDsu3a3RyRFfEaOf3JMpcEMME80s-FO4WXoLG7xfbvHW6Bb2AoAbOd-s-g0i/exec";
+  var EMAIL = "sam@teach-early.com";
+  var DATA_VERSION = "2026-11-30b";
+  var SITE_URL = "https://teach-early.com";
+  var SHARE_TEXT = "Free, screen-free math activities for Grades 1 to 5. Play-based ideas you can do at home.";
+  var GRADE_COLORS = ["#EA5B6F", "#3E9BDF", "#E9A92B", "#EA5B6F", "#3E9BDF"];
+
+  var DATA = null;
+  var app = document.getElementById("app");
+  var bar = document.getElementById("bar");
+
+  // ---------- Progress store ----------
+  // Saves checkmarks and ratings on this device. Phase 2 can send each change
+  // to a Google Sheet from Store.set without changing anything else.
+  var KEY = "teachearly.progress.v1";
+  var Store = {
+    data: {},
+    load: function () {
+      try { this.data = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { this.data = {}; }
+    },
+    get: function (id) { return this.data[id] || {}; },
+    set: function (id, patch) {
+      var cur = Object.assign({}, this.get(id), patch, { ts: Date.now() });
+      this.data[id] = cur;
+      try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* storage blocked: keep in memory */ }
+      return cur;
+    }
+  };
+  Store.load();
+
+  // ---------- Anonymous tracking ----------
+  // Sends a random code for this phone, the item and the stars. No names or emails.
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var DEVICE = lsGet("teachearly.device");
+  if (!DEVICE) {
+    DEVICE = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    lsSet("teachearly.device", DEVICE);
+  }
+  var ITEM_INFO = {};
+  function indexItems() {
+    ["math", "science"].forEach(function (sub) {
+      gradesOf(sub).forEach(function (gr) {
+        gr.concepts.forEach(function (c) {
+          ITEM_INFO[cid(sub, gr.grade, c.n)] = { subject: sub, grade: gr.grade, concept: c.n, kind: "concept", name: c.short };
+          [["acts", "activity"], ["focused", "focused"], ["books", "book"], ["tools", "tool"], ["kits", "kit"], ["builds", "build"]].forEach(function (k) {
+            (c[k[0]] || []).forEach(function (x) {
+              ITEM_INFO[x.id] = { subject: sub, grade: gr.grade, concept: c.n, kind: k[1], name: x.name || x.title };
+            });
+          });
+        });
+      });
+    });
+  }
+  function track(ev) {
+    if (!TRACK_URL) return;
+    ev.device = DEVICE;
+    try {
+      fetch(TRACK_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(ev) }).catch(function () {});
+    } catch (e) {}
+  }
+  function trackItem(event, id, extra) {
+    var info = ITEM_INFO[id] || {};
+    track(Object.assign({ event: event, item: id, subject: info.subject, grade: info.grade, concept: info.concept, kind: info.kind, name: info.name }, extra));
+  }
+  function timeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+  function deviceType() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "tablet";
+    if (/Mobi|Android|iPhone|iPod/i.test(ua)) return "phone";
+    return "computer";
+  }
+  function cameFrom() {
+    // Only the site name, never the full address of the page they came from.
+    try {
+      if (!document.referrer) return "direct";
+      var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      return /(^|\.)teach-early\.com$/.test(h) ? "direct" : h;
+    } catch (e) { return "direct"; }
+  }
+  function trackVisit() {
+    var today = new Date().toISOString().slice(0, 10);
+    if (lsGet("teachearly.lastvisit") === today) return;
+    lsSet("teachearly.lastvisit", today);
+    track({ event: "visit", tz: timeZone(), deviceType: deviceType(), from: cameFrom() });
+  }
+
+  // ---------- Helpers ----------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ordinal(g) { return ["", "1st", "2nd", "3rd", "4th", "5th"][g]; }
+  var CURSUB = "math";
+  var SUBJ = { math: { label: "Math", pre: "g" }, science: { label: "Science", pre: "s" } };
+  function gradesOf(sub) { return sub === "science" ? DATA.science.grades : DATA.grades; }
+  function grade(g) { return gradesOf(CURSUB)[g - 1]; }
+  function hp() { return SUBJ[CURSUB].pre; }
+  var HOME_SUB = lsGet("teachearly.homesub") === "science" ? "science" : "math";
+  function concept(g, n) { return grade(g).concepts[n - 1]; }
+  function doneCount(list) { return list.filter(function (x) { return Store.get(x.id).done; }).length; }
+  function actsOf(c) { return c.acts.concat(c.focused); }
+  function conceptDone(c) { var a = actsOf(c); return doneCount(a) >= a.length; }
+  function gradeActs(g) { return grade(g).concepts.reduce(function (s, c) { return s.concat(actsOf(c)); }, []); }
+  function cid(sub, g, n) { return (sub === "science" ? "sg" : "g") + g + "c" + n + "-complete"; }
+  function isComplete(g, n) { return !!Store.get(cid(CURSUB, g, n)).done; }
+  function completeCount(g) { return grade(g).concepts.filter(function (c) { return isComplete(g, c.n); }).length; }
+  function currentConcept(g) {
+    var cs = grade(g).concepts;
+    for (var i = 0; i < cs.length; i++) { if (!isComplete(g, cs[i].n)) return cs[i]; }
+    return null;
+  }
+  function completeBtn(g, n, big) {
+    var id = cid(CURSUB, g, n), d = isComplete(g, n);
+    return '<button class="check' + (big ? " big" : "") + '" data-act="complete" data-id="' + id + '" aria-pressed="' + d + '">' +
+      '<span class="dot" aria-hidden="true">\u2713</span>' + (d ? "Concept complete" : "Mark concept complete") + "</button>";
+  }
+  function minutes(t) { var m = String(t).match(/\d+/); return m ? parseInt(m[0], 10) : 99; }
+  function toolLink(c, toolStr) {
+    var all = c.tools.concat(c.kits || []);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].name + " by " + all[i].brand === toolStr) return all[i].amz;
+    }
+    return "https://www.amazon.com/s?k=" + encodeURIComponent(toolStr.replace(" by ", " ")).replace(/%20/g, "+");
+  }
+
+  // ---------- Pieces ----------
+  function stars(id) {
+    var r = Store.get(id).rating || 0, out = "";
+    for (var i = 1; i <= 5; i++) {
+      out += '<button class="star' + (i <= r ? " on" : "") + '" data-act="rate" data-id="' + id + '" data-v="' + i +
+        '" aria-label="Rate ' + i + ' out of 5" aria-pressed="' + (i <= r) + '">★</button>';
+    }
+    return '<span class="stars" aria-label="Your rating">' + out + "</span>";
+  }
+  function checkBtn(id, label) {
+    var d = !!Store.get(id).done;
+    return '<button class="check" data-act="done" data-id="' + id + '" aria-pressed="' + d + '"><span class="dot" aria-hidden="true">✓</span>' + esc(label) + "</button>";
+  }
+  function foot(id, label) { return '<div class="ifoot">' + checkBtn(id, label) + stars(id) + "</div>"; }
+
+  function actCard(a) {
+    return '<article class="item' + (Store.get(a.id).done ? " is-done" : "") + '" id="' + a.id + '">' +
+      '<div class="ihead"><h3>' + esc(a.name) + '</h3><span class="time">' + esc(a.time) + "</span></div>" +
+      "<p>" + esc(a.desc) + "</p>" + foot(a.id, "We did it") + "</article>";
+  }
+  function focusedCard(c, f) {
+    return '<article class="item focused' + (Store.get(f.id).done ? " is-done" : "") + '" id="' + f.id + '">' +
+      '<div class="ihead"><h3>' + esc(f.name) + '<span class="pill">' + esc(f.stage) + '</span></h3><span class="time">10-15 min</span></div>' +
+      '<div class="uses">Uses <a href="' + toolLink(c, f.tool) + '" target="_blank" rel="noopener">' + esc(f.tool) + "</a></div>" +
+      "<p>" + esc(f.desc) + "</p>" + foot(f.id, "We did it") + "</article>";
+  }
+  function bookCard(b) {
+    return '<article class="item book' + (Store.get(b.id).done ? " is-done" : "") + '" id="' + b.id + '">' +
+      "<h3>" + esc(b.title) + '</h3><div class="uses">by ' + esc(b.author) + "</div>" +
+      '<div class="links"><a href="' + b.amz + '" target="_blank" rel="noopener">Find it on Amazon</a>' +
+      (b.yt ? '<a href="' + b.yt + '" target="_blank" rel="noopener">Read-aloud on YouTube</a>' : "") + "</div>" +
+      foot(b.id, "We read it") + "</article>";
+  }
+  function toolCard(t) {
+    return '<article class="item tool' + (Store.get(t.id).done ? " is-done" : "") + '" id="' + t.id + '">' +
+      "<h3>" + esc(t.name) + (t.start ? '<span class="pill">Start here</span>' : "") + '</h3><div class="uses">by ' + esc(t.brand) + "</div>" +
+      '<div class="links"><a href="' + t.amz + '" target="_blank" rel="noopener">Search on Amazon</a></div>' +
+      foot(t.id, "We have it") + "</article>";
+  }
+
+  // ---------- Views ----------
+  function setBar(backHash, crumb) {
+    if (backHash === null) {
+      bar.innerHTML = '<img src="mark.png" alt="Teach Early"><span class="crumb">Teach Early</span><a class="barlink" href="#about">About</a>';
+    } else {
+      bar.innerHTML = '<a class="back" href="#' + backHash + '" aria-label="Back"><span aria-hidden="true">‹</span> Back</a>' +
+        '<span class="crumb">' + esc(crumb) + "</span>";
+    }
+  }
+
+  function footer() {
+    return '<footer class="site">Free for every family. Your checkmarks and stars are saved on this device.' +
+      '<div class="flinks"><a href="#about">About and how to use</a><button data-act="share">Share Teach Early</button>' +
+      '<a href="mailto:' + EMAIL + '">Send feedback</a></div>' +
+      (COFFEE_URL ? '<a class="coffee" href="' + esc(COFFEE_URL) + '" target="_blank" rel="noopener">Buy me a coffee</a>' : "") +
+      "</footer>";
+  }
+
+  function viewHome() {
+    setBar(null);
+    CURSUB = HOME_SUB;
+    var cards = gradesOf(HOME_SUB).map(function (gr) {
+      var d = completeCount(gr.grade), tot = gr.concepts.length, pct = Math.round(100 * d / tot);
+      return '<a class="gcard" href="#' + hp() + gr.grade + '">' +
+        '<span class="gnum" style="background:' + GRADE_COLORS[gr.grade - 1] + '">' + gr.grade + "</span>" +
+        "<span><h2>" + ordinal(gr.grade) + ' Grade</h2><span class="sub">' + d + " of " + tot + " concepts complete</span>" +
+        '<div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div></span>' +
+        '<span class="chev" aria-hidden="true">›</span></a>';
+    }).join("");
+    app.innerHTML =
+      '<section class="hero"><img src="logo.png" alt="Teach Early"><p>Screen-free, play-based learning you can do at home with your child.</p></section>' +
+      '<a class="newhere" href="#about">New here? See how Teach Early works.<span>How to use \u203A</span></a>' +
+      '<div class="label">Subject</div><div class="subjects">' +
+      ["math", "science"].map(function (sub) {
+        return '<button class="subj' + (sub === HOME_SUB ? "" : " pick") + '" data-act="subject" data-s="' + sub + '" aria-pressed="' + (sub === HOME_SUB) + '">' + SUBJ[sub].label + "</button>";
+      }).join("") + '<span class="subj off">Reading <small>soon</small></span></div>' +
+      (HOME_SUB === "science" ? '<p class="snote">' + esc(DATA.science.grades[0].note) + "</p>" : "") +
+      '<div class="label">Pick a grade</div><div class="grades">' + cards + "</div>" + signupBox("home") + footer();
+  }
+
+  function viewGrade(g) {
+    var gr = grade(g); setBar("", ordinal(g) + " Grade " + SUBJ[CURSUB].label);
+    var cur = currentConcept(g);
+    var rows = gr.concepts.map(function (c) {
+      var isDone = isComplete(g, c.n), id = cid(CURSUB, g, c.n);
+      return '<div class="crow' + (isDone ? " done" : "") + (c === cur ? " next" : "") + '">' +
+        '<a class="crow-link" href="#' + hp() + g + "-c" + c.n + '">' +
+        '<span class="n">' + c.n + "</span>" +
+        "<span><h3>" + esc(c.short) + (c === cur ? '<span class="pill">You are here</span>' : "") + "</h3>" +
+        (isDone ? '<span class="sub">Complete</span>' : "") + "</span></a>" +
+        '<button class="cbox" data-act="complete" data-id="' + id + '" aria-pressed="' + isDone + '" aria-label="Mark ' + esc(c.short) + ' complete">\u2713</button></div>';
+    }).join("");
+    app.innerHTML =
+      '<section class="ghead"><div class="eyebrow">' + SUBJ[CURSUB].label + "</div><h1>" + ordinal(g) + " Grade</h1>" +
+      "<p>Ten concepts in order. Each one builds on the last, so start at the top.</p>" +
+      (gr.note ? '<p class="snote">' + esc(gr.note) + "</p>" : "") + "</section>" +
+      '<button class="quick" data-act="five" data-g="' + g + '">Got 5 minutes? Pick an activity for me</button>' +
+      '<div class="clist">' + rows + "</div>" + footer();
+  }
+
+  function shareLinks() {
+    var u = encodeURIComponent(SITE_URL), t = encodeURIComponent(SHARE_TEXT), tu = encodeURIComponent(SHARE_TEXT + " " + SITE_URL);
+    var L = [
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      ["X", "https://x.com/intent/post?text=" + t + "&url=" + u],
+      ["Threads", "https://www.threads.net/intent/post?text=" + tu],
+      ["WhatsApp", "https://wa.me/?text=" + tu],
+      ["Pinterest", "https://www.pinterest.com/pin/create/button/?url=" + u + "&description=" + t + "&media=" + encodeURIComponent(SITE_URL + "/icon-512.png")],
+      ["Email", "mailto:?subject=" + encodeURIComponent("Teach Early") + "&body=" + tu]
+    ];
+    return '<div class="sharelinks">' + L.map(function (x) {
+      return '<a href="' + x[1] + '" target="_blank" rel="noopener" data-act="sharelink" data-net="' + x[0] + '">' + x[0] + "</a>";
+    }).join("") + '<button data-act="copylink">Copy link</button></div>';
+  }
+
+  function viewAbout() {
+    setBar("", "About Teach Early");
+    app.innerHTML = '<section class="about">' +
+      '<div class="eyebrow">About</div><h1>Hi, I\u2019m Samyuktha.</h1>' +
+      "<p>I\u2019m a self-described geek who loves learning. The joy my family found in learning together is why I built Teach Early. I still read the books and play the games, partly for the child in me.</p>" +
+      "<p>Teach Early is free for every family." + (COFFEE_URL ? ' If it helps yours, you can <a href="' + esc(COFFEE_URL) + '" target="_blank" rel="noopener">buy me a coffee</a>.' : "") + "</p>" +
+      "<h2>How to use Teach Early</h2><ol>" +
+      "<li>Pick your child\u2019s grade.</li>" +
+      "<li>Start with Concept 1, even if it looks easy.</li>" +
+      "<li>Try the Quick Win today.</li>" +
+      "<li>Do a daily activity or two. They go from easiest to hardest.</li>" +
+      "<li>When you have 10 to 15 minutes, try a focused activity.</li>" +
+      "<li>Read one of the books together. Tools are optional.</li>" +
+      "<li>Before moving on, check \u201cIs it clicking?\u201d in Math or try the \u201cBuild it\u201d project in Science.</li></ol>" +
+      "<p>Your checkmarks and stars are saved in this browser on this phone. There are no accounts, so your progress won\u2019t move to a new phone or a different browser.</p>" +
+      '<p><a class="btn" href="#">Pick a grade</a></p>' +
+      "<h2>Share with a friend</h2><p>Know a parent who would like this? Send it their way.</p>" +
+      '<button class="sharebtn" data-act="share">Share Teach Early</button>' + shareLinks() +
+      signupBox("about") +
+      "<h2>Send feedback</h2><p>Found a mistake or have an idea? I read every message.</p>" +
+      '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      "<h2>Your privacy</h2>" +
+      '<h3 class="ph">Checkmarks and stars: anonymous</h3>' +
+      '<p class="small">Your checkmarks and stars are saved on your phone. The app also sends an anonymous copy so I can see which activities families find most helpful and improve what Teach Early recommends. It never includes your name or anything else that could identify you or your child. Each copy holds a random code for this phone, the date, the item and your stars. Once a day, the app also notes your phone\u2019s time zone and whether you are on a phone or a computer, plus the name of the website that sent you here, if any. None of this identifies you.</p>' +
+      '<h3 class="ph">Email: completely optional</h3>' +
+      '<p class="small">Signing up for updates is your choice, and Teach Early works fully without it. If you sign up, your email is used only for updates and short surveys. It is kept separate from your checkmarks and stars, and it is never sold or shared. To stop, use the unsubscribe link in any email or write to ' + EMAIL + '.</p>' +
+      "</section>" + footer();
+  }
+
+  var TABS = {
+    math: [["acts", "Activities"], ["books", "Books"], ["tools", "Tools"], ["clicking", "Clicking?"]],
+    science: [["acts", "Activities"], ["books", "Books"], ["tools", "Tools"], ["build", "Build it"]]
+  };
+  function nextBox(g, n, c) {
+    var nextC = n < grade(g).concepts.length ? concept(g, n + 1) : null;
+    var nextG = !nextC && g < gradesOf(CURSUB).length ? g + 1 : null;
+    return '<div class="nextbox"><h3>What\u2019s next</h3><p>' + esc(c.next) + "</p>" +
+      '<div style="margin-top:10px">' + completeBtn(g, n, false) + "</div>" +
+      (nextC ? '<a class="btn" href="#' + hp() + g + "-c" + (n + 1) + '">Go to Concept ' + (n + 1) + "</a>" : "") +
+      (nextG ? '<a class="btn" href="#' + hp() + nextG + '">Go to ' + ordinal(nextG) + " Grade</a>" : "") + "</div>";
+  }
+  function buildCard(x) {
+    return '<article class="item build' + (Store.get(x.id).done ? " is-done" : "") + '" id="' + x.id + '">' +
+      '<div class="ihead"><h3>' + esc(x.name) + '</h3><span class="time">' + esc(x.time) + "</span></div>" +
+      "<p>" + esc(x.desc) + "</p>" + foot(x.id, "We built it") + "</article>";
+  }
+
+  function viewConcept(g, n, tab) {
+    var c = concept(g, n); setBar(hp() + g, ordinal(g) + " Grade " + SUBJ[CURSUB].label + ", Concept " + n);
+    var base = hp() + g + "-c" + n;
+    var kits = c.kits || [], builds = c.builds || [];
+    var counts = {
+      acts: doneCount(actsOf(c)) + "/" + actsOf(c).length,
+      books: doneCount(c.books) + "/" + c.books.length,
+      tools: doneCount(c.tools.concat(kits)) + "/" + (c.tools.length + kits.length),
+      clicking: "Check",
+      build: doneCount(builds) + "/" + builds.length
+    };
+    var tabs = TABS[CURSUB].map(function (t) {
+      return '<a class="tab" href="#' + base + (t[0] === "acts" ? "" : "-" + t[0]) + '"' + (t[0] === tab ? ' aria-current="page"' : "") + ">" +
+        esc(t[1]) + "<small>" + counts[t[0]] + "</small></a>";
+    }).join("");
+
+    var body = "";
+    if (tab === "acts") {
+      body = '<div class="sect"><h2>Daily activities</h2><p>Easiest first. Move down as confidence builds.</p></div>' +
+        '<div class="items">' + c.acts.map(actCard).join("") + "</div>" +
+        '<div class="sect"><h2>When you have focused time</h2><p>10 to 15 minutes with one hands-on tool.</p></div>' +
+        '<div class="items">' + c.focused.map(function (f) { return focusedCard(c, f); }).join("") + "</div>";
+    } else if (tab === "books") {
+      body = '<div class="sect"><h2>Read-alouds</h2><p>Most accessible first. Read together and talk about what you notice.</p></div>' +
+        '<div class="items">' + c.books.map(bookCard).join("") + "</div>";
+    } else if (tab === "tools") {
+      body = '<div class="note">You do not need any of these. Every daily activity works with things already in your home. Start with the first one if you want to buy just one.</div>' +
+        '<div class="sect"><h2>Toys and tools</h2><p>Most hands-on first, games last.</p></div>' +
+        '<div class="items">' + c.tools.map(toolCard).join("") + "</div>" +
+        (kits.length ? '<div class="sect"><h2>Kits</h2><p>Bigger sets for when your child wants more.</p></div><div class="items">' + kits.map(toolCard).join("") + "</div>" : "");
+    } else if (tab === "build") {
+      body = '<div class="sect"><h2>Build it together</h2><p>One real build with things from around the house.</p></div>' +
+        '<div class="items">' + builds.map(buildCard).join("") + "</div>" + nextBox(g, n, c);
+    } else {
+      var k = c.clicking;
+      body = k ? '<div class="sect"><h2>Is it clicking?</h2><p>A quick check before you move on.</p></div><div class="items">' +
+        '<div class="click-card"><h3>Signs it is clicking</h3><p>' + esc(k.signs) + "</p></div>" +
+        '<div class="click-card"><h3>A common mix-up</h3><p>' + esc(k.mixup) + "</p></div>" +
+        '<div class="click-card"><h3>What to do</h3><p>' + esc(k.todo) + "</p></div>" +
+        '<div class="click-card"><h3>If it keeps coming back</h3><p>' + esc(k.revisit) + "</p></div></div>" : "";
+      body += nextBox(g, n, c);
+    }
+
+    app.innerHTML =
+      '<section class="chead"><div class="eyebrow">Concept ' + n + " of " + grade(g).concepts.length + "</div><h1>" + esc(c.short) + "</h1>" +
+      c.opening.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+      '<div class="qw"><b>Quick win today</b>' + esc(c.quickwin) + "</div>" +
+      '<details class="before"><summary>Before you start</summary><p>' + esc(c.before) + "</p></details>" +
+      '<div class="ready"><span>Ready to move on?</span>' + completeBtn(g, n, false) + "</div></section>" +
+      '<nav class="tabs" aria-label="Concept sections">' + tabs + "</nav>" + body + footer();
+  }
+
+  // ---------- "Got 5 minutes?" ----------
+  var sheetBg = document.getElementById("sheetBg"), sheet = document.getElementById("sheet");
+  function openFive(g) {
+    var c = currentConcept(g) || grade(g).concepts[grade(g).concepts.length - 1];
+    var pool = c.acts.filter(function (a) { return minutes(a.time) <= 5 && !Store.get(a.id).done; });
+    if (!pool.length) pool = c.acts.filter(function (a) { return !Store.get(a.id).done; });
+    if (!pool.length) pool = c.acts;
+    var a = pool[Math.floor(Math.random() * pool.length)];
+    sheet.innerHTML = '<div class="eyebrow">Concept ' + c.n + ": " + esc(c.short) + '</div>' +
+      '<h2 id="sheetTitle" style="font-family:var(--display);font-size:24px;margin:4px 0 10px">Try this one</h2>' +
+      '<div class="items">' + actCard(a) + "</div>" +
+      '<div class="row"><button class="ghost" data-act="five" data-g="' + g + '">Pick another</button><button class="ghost" data-act="close">Close</button></div>';
+    sheetBg.classList.add("open");
+    var first = sheet.querySelector(".check"); if (first) first.focus();
+  }
+  function closeSheet() { sheetBg.classList.remove("open"); sheet.innerHTML = ""; route(); }
+  sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetBg.classList.contains("open")) closeSheet(); });
+
+  // ---------- Email updates (opt-in, kept apart from the anonymous notes) ----------
+  function signupBox(where) {
+    if (lsGet("teachearly.signedup")) {
+      return '<section class="signup"><h2>You\u2019re on the list</h2><p>Thanks for signing up for Teach Early updates.</p></section>';
+    }
+    return '<section class="signup"><h2>Get updates <small class="opt">optional</small></h2>' +
+      "<p>Get an email when new subjects arrive, plus a short survey now and then. Your email is used for nothing else. Unsubscribe anytime.</p>" +
+      '<form data-where="' + where + '" novalidate><label for="su-' + where + '" class="sr">Your email</label>' +
+      '<input id="su-' + where + '" type="email" autocomplete="email" placeholder="you@example.com" required>' +
+      '<button type="submit">Sign me up</button></form><div class="msg" aria-live="polite"></div></section>';
+  }
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.closest || !f.closest(".signup")) return;
+    e.preventDefault();
+    var input = f.querySelector("input"), msg = f.parentNode.querySelector(".msg");
+    var em = (input.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "Please check the email address and try again."; input.focus(); return; }
+    if (!TRACK_URL) { msg.textContent = "Sign-up isn\u2019t available right now. Please email " + EMAIL + "."; return; }
+    try {
+      fetch(TRACK_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: JSON.stringify({ event: "signup", email: em, where: f.getAttribute("data-where") }) }).catch(function () {});
+    } catch (err) {}
+    lsSet("teachearly.signedup", "1");
+    f.parentNode.innerHTML = '<h2>You\u2019re on the list</h2><p>Thanks for signing up. Updates will come from ' + EMAIL + ".</p>";
+  });
+
+  // ---------- Share ----------
+  function doShare() {
+    if (navigator.share) {
+      navigator.share({ title: "Teach Early", text: SHARE_TEXT, url: SITE_URL }).then(function () {
+        track({ event: "share", net: "phone" });
+      }).catch(function () {});
+      return;
+    }
+    sheet.innerHTML = '<h2 id="sheetTitle" style="font-family:var(--display);font-size:24px;margin:0 0 4px">Share Teach Early</h2>' +
+      '<p style="margin:0;color:var(--muted)">Pick where to share it.</p>' + shareLinks() +
+      '<div class="row"><button class="ghost" data-act="close">Close</button></div>';
+    sheetBg.classList.add("open");
+  }
+
+  // ---------- Events ----------
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
+    if (act === "done") {
+      var now = !Store.get(id).done; Store.set(id, { done: now });
+      trackItem("done", id, { done: now });
+      b.setAttribute("aria-pressed", String(now));
+      var card = b.closest(".item"); if (card) card.classList.toggle("is-done", now);
+      if (!sheetBg.classList.contains("open")) refreshCounts();
+    } else if (act === "rate") {
+      var v = parseInt(b.getAttribute("data-v"), 10);
+      var cur = Store.get(id).rating || 0, nv = cur === v ? 0 : v;
+      Store.set(id, { rating: nv });
+      trackItem("rate", id, { rating: nv });
+      var group = b.parentNode.querySelectorAll(".star");
+      for (var i = 0; i < group.length; i++) { group[i].classList.toggle("on", i < nv); group[i].setAttribute("aria-pressed", String(i < nv)); }
+    } else if (act === "complete") {
+      var nowC = !Store.get(id).done; Store.set(id, { done: nowC });
+      trackItem("done", id, { done: nowC });
+      route();
+    } else if (act === "subject") {
+      HOME_SUB = b.getAttribute("data-s"); lsSet("teachearly.homesub", HOME_SUB); viewHome();
+    } else if (act === "five") { openFive(parseInt(b.getAttribute("data-g"), 10)); }
+    else if (act === "close") { closeSheet(); }
+    else if (act === "share") { doShare(); }
+    else if (act === "sharelink") { track({ event: "share", net: b.getAttribute("data-net") }); }
+    else if (act === "copylink") {
+      track({ event: "share", net: "copy" });
+      try {
+        navigator.clipboard.writeText(SITE_URL).then(function () { b.textContent = "Link copied"; }, function () { b.textContent = SITE_URL; });
+      } catch (err) { b.textContent = SITE_URL; }
+    }
+  });
+
+  function refreshCounts() {
+    // Keep the scroll position and only update the tab counters.
+    var m = parse(); if (m.view !== "concept") return;
+    var c = concept(m.g, m.n), tabs = document.querySelectorAll(".tab small");
+    if (tabs.length === 4) {
+      tabs[0].textContent = doneCount(actsOf(c)) + "/" + actsOf(c).length;
+      tabs[1].textContent = doneCount(c.books) + "/" + c.books.length;
+      var kits = c.kits || [], builds = c.builds || [];
+      tabs[2].textContent = doneCount(c.tools.concat(kits)) + "/" + (c.tools.length + kits.length);
+      if (CURSUB === "science") tabs[3].textContent = doneCount(builds) + "/" + builds.length;
+    }
+  }
+
+  // ---------- Routing (#g2, #g2-c4, #g2-c4-books) ----------
+  function parse() {
+    var h = location.hash.replace(/^#/, "");
+    var m = h.match(/^([gs])([1-5])(?:-c(\d{1,2}))?(?:-(books|tools|clicking|build))?$/);
+    if (h === "about") return { view: "about" };
+    if (!m) return { view: "home" };
+    CURSUB = m[1] === "s" ? "science" : "math";
+    m = [m[0], m[2], m[3], m[4]];
+    if (CURSUB === "math" && m[3] === "build") m[3] = "";
+    if (CURSUB === "science" && m[3] === "clicking") m[3] = "";
+    var g = parseInt(m[1], 10);
+    if (!m[2]) return { view: "grade", g: g };
+    var n = parseInt(m[2], 10);
+    if (n < 1 || n > grade(g).concepts.length) return { view: "grade", g: g };
+    return { view: "concept", g: g, n: n, tab: m[3] || "acts" };
+  }
+  var lastKey = "";
+  function route() {
+    var m = parse(), key = m.view + CURSUB + m.g + m.n;
+    if (m.view === "home") viewHome();
+    else if (m.view === "about") viewAbout();
+    else if (m.view === "grade") viewGrade(m.g);
+    else viewConcept(m.g, m.n, m.tab);
+    if (key !== lastKey) window.scrollTo(0, 0);
+    lastKey = key;
+  }
+  window.addEventListener("hashchange", route);
+
+  Promise.all(["te_data.json", "te_science.json"].map(function (f) {
+    return fetch(f + "?v=" + DATA_VERSION).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  })).then(function (res) { var d = res[0]; d.science = res[1]; DATA = d; indexItems(); route(); trackVisit(); }).catch(function () {
+    app.innerHTML = '<div class="err">The activities did not load. Check your connection and reload the page.</div>';
+  });
+})();
+</script>
+</body>
+</html>
