@@ -191,6 +191,8 @@ footer.site .coffee { display: inline-block; margin-top: 8px; background: var(--
 .barlink { margin-left: auto; font-weight: 800; font-size: 14px; color: var(--red-ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
 .newhere { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; background: var(--soft-blue); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--ink); font-weight: 700; }
 .newhere span { color: var(--blue-ink); font-weight: 800; white-space: nowrap; }
+.tourbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; border: 0; border-radius: var(--radius); background: var(--red); color: #fff; padding: 12px 14px; font-weight: 800; font-size: 16px; cursor: pointer; }
+.tour { display: block; width: 100%; max-width: 360px; max-height: 70vh; aspect-ratio: 9 / 16; margin: 14px auto 0; border-radius: var(--radius); background: var(--ink); object-fit: contain; }
 .about { padding-top: 18px; }
 .about h1 { font-family: var(--display); font-size: 32px; line-height: 1.1; }
 .about h2 { font-family: var(--display); font-size: 24px; margin-top: 28px; }
@@ -419,6 +421,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     app.innerHTML =
       '<section class="hero"><img src="logo.png" alt="Teach Early"><p>Screen-free, play-based learning you can do at home with your child.</p></section>' +
       '<a class="newhere" href="#about">New here? See how Teach Early works.<span>How to use \u203A</span></a>' +
+      '<button class="tourbtn" data-act="tour"><span aria-hidden="true">\u25B6</span> Watch the 30-second tour</button>' +
       '<div class="label">Subject</div><div class="subjects">' +
       ["math", "science"].map(function (sub) {
         return '<button class="subj' + (sub === HOME_SUB ? "" : " pick") + '" data-act="subject" data-s="' + sub + '" aria-pressed="' + (sub === HOME_SUB) + '">' + SUBJ[sub].label + "</button>";
@@ -468,7 +471,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       '<div class="eyebrow">About</div><h1>Hi, I\u2019m Samyuktha.</h1>' +
       "<p>I\u2019m a self-described geek who loves learning. The joy my family found in learning together is why I built Teach Early. I still read the books and play the games, partly for the child in me.</p>" +
       "<p>Teach Early is free for every family." + (COFFEE_URL ? ' If it helps yours, you can <a href="' + esc(COFFEE_URL) + '" target="_blank" rel="noopener">buy me a coffee</a>.' : "") + "</p>" +
-      "<h2>How to use Teach Early</h2><ol>" +
+      "<h2>How to use Teach Early</h2>" + tourVideo(false) + "<ol>" +
       "<li>Pick your child\u2019s grade.</li>" +
       "<li>Start with Concept 1, even if it looks easy.</li>" +
       "<li>Try the Quick Win today.</li>" +
@@ -576,6 +579,14 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
     sheetBg.classList.add("open");
     var first = sheet.querySelector(".check"); if (first) first.focus();
   }
+  function tourVideo(auto) {
+    return '<video class="tour" src="tour.mp4" poster="tour.jpg" controls playsinline preload="' + (auto ? "auto" : "none") + '"' + (auto ? " autoplay" : "") + '>Your browser cannot play this video.</video>';
+  }
+  function openTour() {
+    sheet.innerHTML = '<h2 id="sheetTitle" style="font-family:var(--display);font-size:24px;margin:0">How Teach Early works</h2>' +
+      tourVideo(true) + '<div class="row"><a class="ghost" href="#about" data-act="close" style="text-decoration:none;color:inherit">Read how to use</a><button class="ghost" data-act="close">Close</button></div>';
+    sheetBg.classList.add("open");
+  }
   function closeSheet() { sheetBg.classList.remove("open"); sheet.innerHTML = ""; route(); }
   sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) closeSheet(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetBg.classList.contains("open")) closeSheet(); });
@@ -645,6 +656,7 @@ footer.site .flinks a, footer.site .flinks button { color: var(--blue-ink); back
       HOME_SUB = b.getAttribute("data-s"); lsSet("teachearly.homesub", HOME_SUB); viewHome();
     } else if (act === "five") { openFive(parseInt(b.getAttribute("data-g"), 10)); }
     else if (act === "close") { closeSheet(); }
+    else if (act === "tour") { openTour(); }
     else if (act === "share") { doShare(); }
     else if (act === "sharelink") { track({ event: "share", net: b.getAttribute("data-net") }); }
     else if (act === "copylink") {
